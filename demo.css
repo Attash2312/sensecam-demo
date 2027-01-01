@@ -197,3 +197,64 @@ button:disabled,select:disabled{opacity:.5;cursor:not-allowed}.compare-ui[hidden
 
 /* Match the native Reset exposure target while retaining the web label. */
 #phone #resetEV{min-width:48px;min-height:48px}
+
+/* Outer product shell only; preserve camera finder dimensions and controls. */
+.studio-shell{max-width:1280px;padding:28px clamp(14px,4vw,44px) 24px}
+.site-top,.studio-intro,.workspace,.engineering-status,.site-footer{max-width:1040px}
+.site-top{padding-bottom:16px;margin-bottom:28px;gap:18px}
+.brand-lockup{flex-shrink:0}
+.site-nav{display:flex;align-items:center;gap:20px;margin-left:auto}
+.site-nav a{color:#c6c8ca;font-size:14px;font-weight:600;text-decoration:none;padding:8px 2px;line-height:1.4}
+.site-nav a:hover{color:#fff}
+.demo-badge{font-size:12px;padding:7px 10px}
+.studio-intro{margin-bottom:24px}
+.studio-intro h1{font-size:clamp(28px,4.5vw,42px);font-weight:700;line-height:1.12;letter-spacing:-.035em;margin-bottom:12px}
+.studio-intro p{font-size:16px;line-height:1.55;max-width:690px}
+.workspace{grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:30px;align-items:start}
+.review-panel{border-radius:12px}
+.review-panel .scene-toolbar,.review-panel .panel-block{padding:20px}
+.review-panel .scene-toolbar h2,.panel-block h2{font-size:17px;line-height:1.25;margin-bottom:12px}
+.review-panel .scene-choices{gap:8px}
+.review-panel .scene-choices button{font-size:14px;line-height:1.4;padding:10px;min-height:48px;margin:0}
+.review-panel .scene-description,.review-panel .panel-block p{font-size:16px;line-height:1.5;margin-top:12px;margin-bottom:12px}
+.review-panel .panel-block label{font-size:14px;line-height:1.4;font-weight:600}
+.review-panel button,.review-panel select{font-size:14px;min-height:48px}
+.review-panel .panel-block button,.review-panel .panel-block select{margin:6px 0 12px}
+.review-panel .panel-block button:last-child{margin-bottom:0}
+.review-panel .compact-note p{margin-bottom:0}
+.engineering-status{margin-top:52px;scroll-margin-top:16px}
+.engineering-status h2{font-size:28px;line-height:1.2;letter-spacing:-.025em;margin:0 0 8px}
+.status-intro{font-size:16px;line-height:1.5;margin:0 0 20px}
+.evidence-grid{display:block;border-top:1px solid #ffffff20}
+.evidence-grid article{display:grid;grid-template-columns:minmax(160px,.85fr) minmax(160px,1.05fr) minmax(0,2fr);align-items:baseline;gap:20px;background:none;border:0;border-bottom:1px solid #ffffff20;border-radius:0;padding:20px 0}
+.evidence-grid article span{font-size:12px;line-height:1.5;font-weight:650;letter-spacing:.055em}
+.evidence-grid h3{font-size:18px;line-height:1.35;margin:0}
+.evidence-grid p{font-size:16px;line-height:1.55;margin:0}
+.site-footer{font-size:13px;line-height:1.5;margin-top:30px;padding:20px 0}
+.site-top a:focus-visible,.review-panel button:focus-visible,.review-panel select:focus-visible{outline:2px solid #ff916d;outline-offset:3px}
+.site-top a,.review-panel button,.review-panel select{transition:color 140ms ease,background-color 140ms ease,border-color 140ms ease}
+@media(prefers-reduced-motion:reduce){.site-top a,.review-panel button,.review-panel select{transition:none!important}}
+@media(max-width:700px){
+ .studio-shell{padding:16px 12px 20px}
+ .site-top{flex-wrap:wrap;margin-bottom:24px;gap:12px;padding-bottom:10px}
+ .site-nav{order:3;margin-left:0;flex-basis:100%;gap:22px}
+ .site-nav a{padding:4px 0;min-height:44px;display:flex;align-items:center}
+ .demo-badge{font-size:11px;padding:6px 8px;margin-left:auto}
+ .studio-intro{margin-bottom:20px}
+ .studio-intro h1{font-size:30px}
+ .workspace{gap:24px}
+ .review-panel .scene-toolbar,.review-panel .panel-block{padding:16px}
+ .engineering-status{margin-top:36px}
+ .engineering-status h2{font-size:25px}
+ .evidence-grid article{display:block;padding:20px 0}
+ .evidence-grid h3{margin:5px 0 8px}
+ .site-footer{margin-top:24px}
+}
+@media(max-width:360px){.site-top{column-gap:8px}.brand-lockup{font-size:19px}.demo-badge{font-size:10px;padding:5px 6px}}
+@media(min-width:701px) and (max-width:900px){
+ .workspace{grid-template-columns:minmax(0,1fr) minmax(270px,330px);gap:22px}
+ .evidence-grid article{grid-template-columns:minmax(125px,.9fr) minmax(145px,1.1fr) minmax(0,2fr);gap:14px}
+}
+
+/* Ensure both navigation links have a minimum 44px target in every viewport. */
+.site-nav a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
