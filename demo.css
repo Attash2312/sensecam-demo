@@ -57,3 +57,91 @@
 #phone.landscape #shutter{width:78px;height:78px}
 
 @media(max-width:700px){#phone{width:min(calc(var(--w)*1px),100%,calc((100dvh - 24px)*var(--w)/var(--h)))}}
+
+
+/* Studio layout: preserve the camera panel and existing ink/orange identity. */
+.studio-shell{display:block;min-height:100vh;background:#151719;padding:20px clamp(14px,3vw,36px);max-width:1500px;margin:0 auto}
+.site-top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1130px;margin:0 auto 24px;padding:0 0 14px;border-bottom:1px solid #ffffff19}
+.brand-lockup{display:inline-flex;align-items:center;gap:9px;color:#f6f6f5;text-decoration:none;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.demo-badge{font-size:11px;color:#c6c8ca;border:1px solid #ffffff24;border-radius:99px;padding:6px 10px;white-space:nowrap;letter-spacing:.02em}
+.studio-intro,.scene-toolbar,.workspace,.engineering-status,.site-footer{max-width:1130px;margin-inline:auto}
+.studio-intro{margin-bottom:18px}.studio-intro h1{font-size:clamp(25px,4vw,38px);line-height:1.15;letter-spacing:-.04em;margin:0 0 8px}.studio-intro p{max-width:700px;margin:0;color:#bfc3c4}
+.scene-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border:1px solid #ffffff1c;background:#1b1e20;border-radius:15px;padding:14px 16px;margin-bottom:18px}
+.scene-toolbar h2,.panel-block h2{font-size:15px;margin:0 0 10px}.scene-choices{display:flex;flex-wrap:wrap;gap:8px}
+.scene-choices button{border-radius:9px;min-height:44px;padding:8px 12px;color:#dfe1e1;background:#161819;white-space:normal;text-align:left}
+.scene-choices button[aria-pressed=true]{color:#fff2e9;border-color:#ff7048;background:#38251e}
+.scene-description{font-size:12px;margin:8px 0 0;color:#bfc3c4;line-height:1.4}
+#compare{flex:none;min-height:44px;border-radius:9px;padding-inline:18px}#compare[aria-pressed=true]{color:#ffe2d7;border-color:#ff7048}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,290px);gap:22px;align-items:start;background:#1b1d20;border:1px solid #ffffff16;border-radius:18px;padding:20px;overflow:visible}
+.workspace #phone{justify-self:center;align-self:start;width:min(calc(var(--w)*1px),100%,calc((100dvh - 24px)*var(--w)/var(--h)));margin:5px 0 8px;max-width:100%;box-shadow:0 0 0 4px #0b0d10,0 12px 32px #0006}
+.review-panel{width:auto;min-width:0;max-width:100%;max-height:none;overflow:visible;padding:0;margin:0;display:grid;gap:10px}
+.panel-block{background:#151719;border:1px solid #ffffff18;border-radius:12px;padding:13px}
+.panel-block p{margin:0 0 10px;font-size:12px}.panel-block label{font-size:12px;color:#bec4c6}.panel-block button,.panel-block select{min-height:44px;border-radius:9px;margin:6px 0 9px}.panel-block button:last-child{margin-bottom:0}
+.compare-ui{position:absolute;inset:0;z-index:2;pointer-events:none}.compare-line{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:#fff;box-shadow:0 0 0 1px #0008}
+.compare-ui input{position:absolute;top:50%;left:0;right:0;width:100%;height:44px;margin:0;transform:translateY(-50%);pointer-events:auto;appearance:none;background:transparent;cursor:ew-resize;touch-action:none}
+.compare-ui input::-webkit-slider-runnable-track{height:2px;background:transparent}.compare-ui input::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-14px;border-radius:50%;border:2px solid #fff;background:#202123;box-shadow:0 1px 6px #0009}
+.compare-ui input::-moz-range-track{height:2px;background:transparent}.compare-ui input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#202123}
+.compare-left,.compare-right{position:absolute;top:34%;font-size:10px;padding:5px 7px;background:#101112dd;border-radius:5px;color:#fff;white-space:nowrap}.compare-left{left:8px}.compare-right{right:8px}
+#phone.landscape .compare-right{right:150px}#phone.landscape .compare-ui{right:144px}
+.engineering-status{margin-top:30px}.engineering-status h2{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}.status-intro{margin:0 0 14px;color:#bec4c6}
+.evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.evidence-grid article{padding:14px;background:#1b1d20;border:1px solid #ffffff16;border-radius:12px;min-width:0}.evidence-grid article span{color:#ff916d;font-size:11px;text-transform:uppercase;letter-spacing:.07em}.evidence-grid h3{font-size:16px;margin:6px 0}.evidence-grid p{font-size:13px;margin:0;overflow-wrap:anywhere}
+.site-footer{position:static;display:flex;justify-content:space-between;gap:12px;background:transparent;padding:16px 0;margin-top:24px;border-top:1px solid #ffffff19;font-size:12px;color:#b5b9bc}
+button:disabled,select:disabled{opacity:.5;cursor:not-allowed}.compare-ui[hidden],.studio-shell [hidden]{display:none!important}
+@media(max-width:700px){.studio-shell{padding:12px 10px}.site-top{margin-bottom:14px;padding-bottom:10px}.brand-lockup{font-size:19px}.demo-badge{font-size:10px;padding:5px 7px}.studio-intro{margin-bottom:11px}.studio-intro h1{font-size:25px}.studio-intro p{font-size:12px;line-height:1.45}.scene-toolbar{padding:10px;display:block;margin-bottom:12px}.scene-toolbar h2{font-size:13px;margin-bottom:7px}.scene-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.scene-choices button{font-size:12px;min-height:44px;padding:6px 8px}.scene-description{font-size:11px}.scene-toolbar #compare{width:100%;margin-top:8px}.workspace{display:flex;flex-direction:column;padding:10px;gap:12px;align-items:stretch;border-radius:12px}.workspace #phone{order:-1;align-self:center;max-width:100%;width:min(calc(var(--w)*1px),100%,calc((100dvh - 28px)*var(--w)/var(--h)));margin:4px auto 8px}.review-panel{width:100%;order:1}.engineering-status{margin-top:20px}.evidence-grid{grid-template-columns:1fr;gap:8px}.site-footer{flex-wrap:wrap}.compare-left,.compare-right{font-size:9px;padding:4px 5px}}
+@media(max-height:600px) and (min-width:701px){.studio-shell{padding:12px}.workspace{grid-template-columns:minmax(0,1fr) 250px;gap:12px;padding:14px}.workspace #phone{width:min(calc(var(--w)*1px),100%,calc((100dvh - 28px)*var(--w)/var(--h)))}}
+
+#phone .cameraBar,#phone footer{z-index:3}#phone #status{z-index:3}
+.compare-ui{top:65px;bottom:145px}.compare-left,.compare-right{top:10px}
+#phone.landscape .compare-ui{top:54px;bottom:8px;right:0}
+.gallery-source-note{font-size:12px;color:#c0c4c6;margin:6px 0 10px}
+
+#phone:not(.landscape) #status{max-width:calc(100% - 20px);white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.25}
+
+/* Keep the complete interactive finder visible on short screens. The page
+   scrolls; available height does not silently shrink the camera controls. */
+.workspace #phone{width:min(calc(var(--w)*1px),100%);min-height:520px;container-type:inline-size}
+.workspace #phone.landscape{min-height:430px}
+#phone.landscape .cameraBar{right:0;justify-content:safe center}
+#phone.landscape footer{top:56px;width:144px;padding:6px 8px}
+#phone.landscape #status{left:calc((100% - 144px)/2);top:62px;max-width:calc(100% - 160px);white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.25}
+#phone .compare-ui{top:112px;bottom:145px}
+#phone.landscape .compare-ui{top:112px;bottom:12px;right:0}
+#phone.landscape .compare-right{right:152px}
+#phone .compare-ui input:focus-visible{outline:none}
+#phone .compare-ui input:focus-visible::-webkit-slider-thumb{outline:2px solid #ff7048;outline-offset:3px}
+#phone .compare-ui input:focus-visible::-moz-range-thumb{outline:2px solid #ff7048;outline-offset:3px}
+@container (max-width:505px){
+  #phone.landscape footer{top:auto;bottom:0;left:0;right:0;width:100%;display:block;overflow:visible;padding:0 12px 12px;background:#090b1099}
+  #phone.landscape #zoom{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);background:#000d;border-radius:28px;gap:0;max-width:100%;justify-content:safe center}
+  #phone.landscape #modes{display:flex;flex-direction:row;width:min(306px,100%);justify-content:safe center;margin:0 auto 10px}
+  #phone.landscape #modes button{width:auto;min-height:48px}
+  #phone.landscape .dock{display:flex;justify-content:space-around;gap:5px;padding:0;align-items:center}
+  #phone.landscape #shutter{width:78px;height:78px}
+  #phone.landscape #status{left:50%;max-width:calc(100% - 20px)}
+  #phone.landscape #drawer{left:8px;right:8px;bottom:155px;max-height:62%}
+  #phone.landscape #evBox{right:10px}
+  #phone.landscape .compare-ui{bottom:145px}
+  #phone.landscape .compare-right{right:8px}
+}
+@container (max-width:338px){
+  #phone .cameraBar{height:100px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:46px;justify-items:center;align-items:center;overflow:visible;gap:0;padding:4px 5px}
+  #phone .cameraBar button{width:44px;min-width:44px;height:44px;min-height:44px}
+  #phone #status,#phone.landscape #status{top:106px}
+  #phone .compare-ui,#phone.landscape .compare-ui{top:158px}
+}
+
+/* Widen the landscape zoom controls into two rows rather than hiding options.
+   Compare only the unobstructed finder next to the landscape control rail. */
+#phone.landscape #zoom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;width:100%;overflow:visible}
+#phone.landscape #zoom button{min-width:0;width:100%;padding-inline:4px}
+#phone.landscape .compare-ui{right:144px}
+#phone.landscape .compare-right{right:8px}
+#phone.landscape.compare #before{width:calc(100% - 144px);right:144px}
+#phone.landscape.compare #before img{width:calc(100% + 144px)}
+@container (max-width:505px){
+  #phone.landscape #zoom{display:flex;width:auto;overflow:visible}
+  #phone.landscape #zoom button{width:auto;min-width:48px}
+  #phone.landscape .compare-ui{right:0;bottom:195px}
+  #phone.landscape.compare #before{width:100%;right:0}
+  #phone.landscape.compare #before img{width:100%}
+}
