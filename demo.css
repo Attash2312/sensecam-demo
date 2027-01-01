@@ -145,3 +145,55 @@ button:disabled,select:disabled{opacity:.5;cursor:not-allowed}.compare-ui[hidden
   #phone.landscape.compare #before{width:100%;right:0}
   #phone.landscape.compare #before img{width:100%}
 }
+
+/* Historical handset screenshot styling. Browser review controls are
+   outside the finder; current Flutter and handset parity are unverified. */
+.studio-shell{background:#111315;max-width:1260px;color:#f5f5f6}
+.site-top{max-width:930px;margin-bottom:18px;border-color:#ffffff12}
+.studio-intro,.workspace,.engineering-status,.site-footer{max-width:930px}
+.studio-intro{margin-bottom:16px}
+.studio-intro h1{font-size:clamp(23px,3.5vw,34px);font-weight:650}
+.studio-intro p{font-size:13px;max-width:620px}
+.workspace{grid-template-columns:minmax(0,1fr) minmax(265px,320px);gap:26px;background:none;border:0;padding:0}
+.workspace #phone{box-shadow:0 0 0 3px #08090a,0 8px 22px #0005;margin:3px 0 8px}
+.review-panel{gap:0;border:1px solid #ffffff18;border-radius:13px;background:#151719;overflow:hidden}
+.panel-block,.review-panel .scene-toolbar{background:none;border:0;border-bottom:1px solid #ffffff16;border-radius:0;padding:14px;margin:0}
+.review-panel .scene-toolbar{display:block;max-width:none}
+.review-panel .scene-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.review-panel .scene-choices button{min-width:0;padding-inline:8px;font-size:12px}
+.review-panel #compare{width:100%;margin-top:9px}
+.review-panel .panel-block:last-child{border-bottom:0}
+#phone .cameraBar{background:#08090a8f;justify-content:space-evenly}
+#phone .cameraBar button,#phone .dock button:not(#shutter){display:grid;place-items:center;line-height:1}
+#phone .finder-icon{width:24px;height:24px;display:block;flex:none;pointer-events:none;color:#fff}
+#phone .cameraBar button[data-panel=remote] .finder-icon{stroke-width:1.9}
+#phone .flash-off-slash{stroke:#fff;paint-order:stroke}
+#phone:not([data-flash=Off]) .flash-off-slash{display:none}
+#phone #status[data-idle=true]{opacity:0;pointer-events:none}
+#phone #status{font-size:11px;background:#090a0bc9;border-radius:18px;padding:7px 12px}
+#phone #focus{background:linear-gradient(#fff,#fff) left top/12px 2px no-repeat,linear-gradient(#fff,#fff) left top/2px 12px no-repeat,linear-gradient(#fff,#fff) right top/12px 2px no-repeat,linear-gradient(#fff,#fff) right top/2px 12px no-repeat,linear-gradient(#fff,#fff) left bottom/12px 2px no-repeat,linear-gradient(#fff,#fff) left bottom/2px 12px no-repeat,linear-gradient(#fff,#fff) right bottom/12px 2px no-repeat,linear-gradient(#fff,#fff) right bottom/2px 12px no-repeat}
+#phone #evBox{background:transparent;border-radius:0;right:8px;width:54px;padding:0;display:grid;justify-items:center;gap:5px;color:#fff}
+#phone #evBox label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#phone #evBox #ev{width:24px;height:100px;accent-color:#ff7048;margin:0}
+#phone #evValue{display:block;min-width:34px;padding:5px 8px;background:#090a0bce;border-radius:20px;line-height:1.2}
+#phone #resetEV{font-size:11px;min-height:44px;padding:4px 6px;border-radius:22px;background:#090a0ba8}
+#phone .dock button:not(#shutter){background:#18191b}
+#phone:not(.landscape) footer{background:#090a0ba8}
+#phone #zoom{background:#050607df}
+#phone .active{color:#ff7953!important}
+#phone.landscape #evBox{right:154px}
+@media(max-width:700px){
+ .studio-shell{padding:10px 10px 16px}
+ .studio-intro h1{font-size:23px;margin-bottom:4px}
+ .studio-intro p{font-size:12px}
+ .studio-intro{margin-bottom:12px}
+ .workspace{display:flex;padding:0;gap:14px}
+ .workspace #phone{margin:0 auto 4px}
+ .review-panel{width:100%}
+ .panel-block,.review-panel .scene-toolbar{padding:12px}
+}
+@container (max-width:505px){#phone.landscape #evBox{right:8px}}
+@container (max-width:338px){#phone .cameraBar{justify-content:stretch}#phone .finder-icon{width:23px;height:23px}}
+
+/* Match the native Reset exposure target while retaining the web label. */
+#phone #resetEV{min-width:48px;min-height:48px}

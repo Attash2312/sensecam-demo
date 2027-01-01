@@ -41,7 +41,7 @@ if(!testMode){
   state.favorites=Array.isArray(saved.favorites)?saved.favorites.filter(n=>Object.hasOwn(styles,n)||Object.hasOwn(state.custom,n)):[];
  }catch{}
 }
-const status=t=>$('status').textContent=t;
+const status=t=>{const box=$('status');box.textContent=t;box.dataset.idle=String(t==='Ready');};
 let fadeFace,sceneRequest=0;
 function syncSceneControls(){
  const locked=state.recording||!!pending||!!seriesTicker||!!editItem||state.sceneLoading;
@@ -92,7 +92,7 @@ function guides(){
  fadeFace=setTimeout(()=>box.hidden=true,1600);
 }
 new ResizeObserver(guides).observe(phone);
-function refresh(){
+function refresh(){phone.dataset.flash=state.flash;
  const video=state.mode==='Video';
  for(const panel of ['timer','presets'])document.querySelector('[data-panel='+panel+']').hidden=video;
  $('modes').hidden=state.recording;
