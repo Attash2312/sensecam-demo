@@ -258,3 +258,86 @@ button:disabled,select:disabled{opacity:.5;cursor:not-allowed}.compare-ui[hidden
 
 /* Ensure both navigation links have a minimum 44px target in every viewport. */
 .site-nav a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+
+/* Mobile camera-first preview. Preserve native-like controls and external review UI. */
+@media (max-width:700px), (max-height:500px) and (max-width:950px){
+ .studio-shell{max-width:none;width:100%;padding:0 0 20px;background:#101112}
+ .site-top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:26px 16px;grid-template-areas:"brand nav" "badge nav";align-items:center;gap:0 8px;width:100%;max-width:none;height:56px;min-height:56px;margin:0;padding:7px 12px;background:#101112;border:0}
+ .brand-lockup{grid-area:brand;min-width:0;width:max-content;max-width:100%;gap:7px;font-size:18px;line-height:1.05}
+ .brand-lockup img{width:26px;height:26px;flex:none}
+ .site-nav{grid-area:nav;order:0;margin:0;gap:6px;flex-basis:auto}
+ .site-nav a{min-height:44px;min-width:44px;padding:0 3px;font-size:13px}
+ .demo-badge{grid-area:badge;justify-self:start;white-space:nowrap;min-width:0;margin:0;padding:0;border:0;border-radius:0;font-size:10px;line-height:1.1;color:#bfc3c4}
+ /* The full description remains accessible, with simulation disclosure visible in the header and below. */
+ .studio-intro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
+ .workspace{display:flex;flex-direction:column;max-width:none;gap:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;align-items:stretch}
+ .workspace #phone{width:min(calc(var(--w)*1px),100%);max-width:100%;height:min(calc(var(--h)*1px),max(460px,calc(100svh - 56px)));min-height:0;aspect-ratio:auto;box-shadow:none;border-radius:0;margin:0 auto;align-self:center}
+ .workspace #phone.landscape{min-height:0}
+ .review-panel{align-self:center;width:100%;max-width:620px;margin:0 auto;padding:20px 14px;gap:15px;border:0;border-radius:0;background:transparent}
+ .review-panel .panel-block,.review-panel .scene-toolbar{padding:0 0 16px;border-bottom:1px solid #ffffff20}
+ .review-panel .scene-toolbar h2,.review-panel .panel-block h2{font-size:18px;letter-spacing:-.015em}
+ .review-panel .scene-description,.review-panel .panel-block p{font-size:14px}
+ .review-panel .scene-choices button{min-height:48px}
+ .engineering-status,.site-footer{padding-left:16px;padding-right:16px}
+ .engineering-status{margin-top:18px}
+ #phone .cameraBar{display:flex;height:56px;gap:0;padding:4px 1px;justify-content:space-evenly;align-items:center;overflow:hidden;background:#00000073}
+ #phone .cameraBar button{width:auto;min-width:0;max-width:56px;height:48px;min-height:48px;flex:1 1 48px;padding:0;display:grid;place-items:center}
+ #phone .finder-icon{width:24px;height:24px}
+ #phone .cameraBar button:focus-visible{outline-offset:-2px}
+ #phone:not(.landscape) footer{background:#090b10a8;padding:0 10px 12px}
+ #phone:not(.landscape) #zoom{bottom:calc(100% + 12px)}
+ #phone #zoom{max-width:100%;border-radius:28px;background:#050607d8}
+ #phone #zoom button{font-size:14px;min-width:48px;min-height:48px;font-weight:600}
+ #phone #modes{margin:0 auto 8px;width:min(306px,100%)}
+ #phone #modes button{min-height:48px;font-size:14px;border-bottom:2px solid transparent}
+ #phone #modes button.active{border-bottom-color:#ff7048!important;color:#ff7048!important}
+ #phone .dock button:not(#shutter){width:50px;height:50px;background:#202123}
+ #phone #shutter{width:78px;height:78px;border:3px solid #fff;padding:0}
+ #phone #shutter span{width:61px;height:61px}
+ #phone.recording #shutter span{width:31px;height:31px}
+ #phone #status,#phone.landscape #status{top:61px;font-size:11px;padding:5px 10px}
+ #phone #evBox{top:31%;right:6px;gap:4px;width:48px}
+ #phone #evBox #ev{appearance:none;background:transparent;width:44px;height:110px;cursor:pointer}
+ #phone #evBox #ev::-webkit-slider-runnable-track{width:3px;height:100%;border-radius:2px;background:linear-gradient(to top,#ff7048 0 var(--ev-progress,50%),#ffffffb3 var(--ev-progress,50%) 100%)}
+ #phone #evBox #ev::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008;margin-left:-5.5px}
+ #phone #evBox #ev::-moz-range-track{width:3px;height:100%;border-radius:2px;background:linear-gradient(to top,#ff7048 0 var(--ev-progress,50%),#ffffffb3 var(--ev-progress,50%) 100%)}
+ #phone #evBox #ev::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+ #phone #evBox #ev:focus-visible{outline-offset:-2px;border-radius:5px}
+ #phone #evValue{font-size:12px;padding:5px 7px;background:#090a0ba0}
+ #phone #resetEV{padding:4px;font-size:11px;border:0;background:#090a0b70}
+ #phone .compare-ui,#phone.landscape .compare-ui{top:95px}
+ #phone .compare-left,#phone .compare-right{top:8px}
+ #phone:not(.landscape) #drawer{bottom:147px;max-height:calc(100% - 215px)}
+}
+@media (max-height:500px) and (max-width:950px) and (orientation:landscape){
+ .workspace #phone.landscape{width:min(calc(var(--w)*1px),100%);height:max(298px,calc(100svh - 56px))}
+}
+@container (min-width:506px){
+ @media (max-height:500px) and (max-width:950px) and (orientation:landscape){
+  #phone.landscape .cameraBar{right:126px}
+  #phone.landscape footer{top:0;bottom:0;left:auto;right:0;width:126px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:5px 6px;overflow:auto;background:#090b10b8}
+  #phone.landscape #zoom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:0;margin:0}
+  #phone.landscape #zoom button{min-width:0;min-height:34px;padding:3px}
+  #phone.landscape #modes{width:100%;margin:0;gap:0}
+  #phone.landscape #modes button{min-height:34px;width:100%;padding:3px}
+  #phone.landscape .dock{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0}
+  #phone.landscape #shutter{grid-column:1/3;grid-row:1;width:78px;height:78px}
+  #phone.landscape .dock button:not(#shutter){width:50px;height:50px}
+  #phone.landscape #status{left:calc((100% - 126px)/2);max-width:calc(100% - 146px)}
+  #phone.landscape #evBox{right:134px;top:22%}
+  #phone.landscape #drawer{right:134px;left:8px;bottom:8px;max-height:calc(100% - 70px)}
+  #phone.landscape .compare-ui{top:95px;right:126px;bottom:8px}
+  #phone.landscape.compare #before{width:calc(100% - 126px);right:126px}
+  #phone.landscape.compare #before img{width:calc(100% + 126px)}
+ }
+}
+@media (max-width:505px){
+ .workspace #phone.landscape{height:max(460px,calc(100svh - 56px))}
+}
+
+/* Keep comparison labels clear of the visible EV control in wide mode only. */
+@container (min-width:506px){
+ @media (max-height:500px) and (max-width:950px) and (orientation:landscape){
+  #phone.landscape.compare:has(#evBox:not([hidden])) .compare-right{right:64px}
+ }
+}
